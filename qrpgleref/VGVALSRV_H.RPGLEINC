@@ -1,0 +1,41 @@
+**FREE
+//==============================================================================
+// Video Game Collection - Validation Service Header
+// Copybook for validation data structures and prototypes
+// Provides business logic validation with user-friendly error messages
+//==============================================================================
+
+//==============================================================================
+// Data Structures
+//==============================================================================
+
+// Validation result structure
+DCL-DS ValidationResult_t QUALIFIED TEMPLATE;
+  IsValid       IND;
+  ErrorMessage  VARCHAR(256);
+  FieldName     VARCHAR(50);
+END-DS;
+
+//==============================================================================
+// Prototypes - Validation Operations
+//==============================================================================
+
+// Validate complete game data before create/update
+DCL-PR Game_Validate LIKEDS(ValidationResult_t);
+  pGame LIKEDS(Game_t) CONST;
+END-PR;
+
+// Validate title (required, not empty)
+DCL-PR ValidateTitle LIKEDS(ValidationResult_t);
+  pTitle VARCHAR(100) CONST;
+END-PR;
+
+// Validate platform ID exists in database
+DCL-PR ValidatePlatformExists LIKEDS(ValidationResult_t);
+  pPlatformId INT(10) CONST;
+END-PR;
+
+// Validate genre ID exists in database
+DCL-PR ValidateGenreExists LIKEDS(ValidationResult_t);
+  pGenreId INT(10) CONST;
+END-PR;

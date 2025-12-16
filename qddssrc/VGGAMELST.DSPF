@@ -1,0 +1,71 @@
+     A*=====================================================================
+     A* Video Game Collection - Game List Display File
+     A* This display file shows a list of games with search capabilities
+     A*=====================================================================
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      INDARA
+     A                                      CA03(03 'Exit')
+     A                                      CA05(05 'Refresh')
+     A                                      CA06(06 'Add')
+     A                                      CA12(12 'Cancel')
+     A                                      PRINT
+     A*=====================================================================
+     A* Record Format: LSTHDR - List header with search
+     A*=====================================================================
+     A          R LSTHDR
+     A                                  1  2'Video Game Collection'
+     A                                      DSPATR(HI)
+     A                                  1 70TIME
+     A                                  2  2'Game List'
+     A                                      DSPATR(UL)
+     A                                  3  2'F3=Exit  F5=Refresh  F6=Add'
+     A                                      COLOR(BLU)
+     A*---------------------------------------------------------------------
+     A* Search fields
+     A*---------------------------------------------------------------------
+     A                                  5  2'Search Title . . . :'
+     A            SRCHTITL     100A  B  5 25
+     A                                  6  2'Platform . . . . . :'
+     A            SRCHPLAT      10S 0B  6 25EDTCDE(Z)
+     A            SRCHPNAM      30A  O  6 37
+     A                                  7  2'Enter=Search'
+     A                                      COLOR(BLU)
+     A*---------------------------------------------------------------------
+     A* Column headers
+     A*---------------------------------------------------------------------
+     A                                  9  2'Opt'
+     A                                  9  7'ID'
+     A                                  9 13'Title'
+     A                                  9 45'Platform'
+     A                                  9 62'Genre'
+     A                                  9 75'Rate'
+     A                                 10  2DSPATR(UL)
+     A                                 10 79DSPATR(UL)
+     A*=====================================================================
+     A* Record Format: LSTDTL - List detail (subfile record)
+     A*=====================================================================
+     A          R LSTDTL                    SFL
+     A            OPT            1A  B 11  2VALUES(' ' '2' '4' '5')
+     A  60                                    DSPATR(PC)
+     A  61                                    COLOR(RED)
+     A            LSTGAMID      10S 0O 11  6EDTCDE(Z)
+     A            LSTTITLE      30A  O 11 13
+     A            LSTPLAT       15A  O 11 45
+     A            LSTGENRE      11A  O 11 62
+     A            LSTRATE        3P 1O 11 75EDTCDE(J)
+     A*=====================================================================
+     A* Record Format: LSTCTL - Subfile control
+     A*=====================================================================
+     A          R LSTCTL                    SFLCTL(LSTDTL)
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0010)
+     A  31                                  SFLDSP
+     A  32                                  SFLDSPCTL
+     A  33                                  SFLCLR
+     A  34                                  SFLEND(*MORE)
+     A                                      OVERLAY
+     A                                 21  2'2=Edit  4=Delete  5=Display'
+     A                                      COLOR(BLU)
+     A            SFLMSG        78A  O 23  2COLOR(RED)
+     A                                 24  2'More...'
+     A  34                                    DSPATR(HI) DSPATR(BL)

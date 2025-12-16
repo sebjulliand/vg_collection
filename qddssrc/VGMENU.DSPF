@@ -1,0 +1,38 @@
+     A*=====================================================================
+     A* Video Game Collection - Main Menu Display File
+     A*=====================================================================
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      INDARA
+     A                                      CA03(03 'Exit')
+     A                                      PRINT
+     A*=====================================================================
+     A* Record Format: MNUSCR - Menu screen
+     A*=====================================================================
+     A          R MNUSCR
+     A                                  1 30'VIDEO GAME COLLECTION'
+     A                                      DSPATR(HI)
+     A                                  2 34'Main Menu'
+     A                                      DSPATR(UL)
+     A                                  1 70TIME
+     A*---------------------------------------------------------------------
+     A* Menu options
+     A*---------------------------------------------------------------------
+     A                                  5  5'Select one of the following:'
+     A                                  7 10'1. Manage Games'
+     A                                  8 10'2. View Collection Statistics'
+     A                                  9 10'3. Platform Management'
+     A                                 10 10'4. Genre Management'
+     A                                 12 10'90. Exit'
+     A*---------------------------------------------------------------------
+     A* Selection field
+     A*---------------------------------------------------------------------
+     A                                 15  5'Selection  . . . . :'
+     A            MNUOPT         2S 0B 15 27EDTCDE(Z)
+     A  70                                    DSPATR(PC)
+     A  71                                    COLOR(RED)
+     A*---------------------------------------------------------------------
+     A* Messages
+     A*---------------------------------------------------------------------
+     A            MNUMSG        78A  O 23  2COLOR(RED)
+     A                                 24  2'F3=Exit'
+     A                                      COLOR(BLU)

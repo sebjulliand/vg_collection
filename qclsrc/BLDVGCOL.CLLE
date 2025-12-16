@@ -1,0 +1,95 @@
+     /*=====================================================================*/
+     /* Build Video Game Collection Application                             */
+     /* This CL builds all components of the application                    */
+     /*=====================================================================*/
+             PGM        PARM(&LIB)
+
+             DCL        VAR(&LIB) TYPE(*CHAR) LEN(10)
+             DCL        VAR(&MSGID) TYPE(*CHAR) LEN(7)
+             DCL        VAR(&MSGDTA) TYPE(*CHAR) LEN(100)
+
+             MONMSG     MSGID(CPF0000) EXEC(GOTO CMDLBL(ERROR))
+
+             SNDPGMMSG  MSG('Starting Video Game Collection build...') +
+                          TOPGMQ(*EXT) MSGTYPE(*STATUS)
+
+     /*---------------------------------------------------------------------*/
+     /* Step 1: Build service program                                       */
+     /*---------------------------------------------------------------------*/
+             SNDPGMMSG  MSG('Step 1: Building service program...') +
+                          TOPGMQ(*EXT) MSGTYPE(*STATUS)
+
+             CALL       PGM(&LIB/BLDSRVPGM) PARM(&LIB)
+
+     /*---------------------------------------------------------------------*/
+     /* Step 2: Create display files                                        */
+     /*---------------------------------------------------------------------*/
+             SNDPGMMSG  MSG('Step 2: Creating display files...') +
+                          TOPGMQ(*EXT) MSGTYPE(*STATUS)
+
+             CRTDSPF    FILE(&LIB/VGMENU) +
+                          SRCFILE(&LIB/QDDSSRC) +
+                          SRCMBR(VGMENU) +
+                          REPLACE(*YES)
+
+             CRTDSPF    FILE(&LIB/VGGAMELST) +
+                          SRCFILE(&LIB/QDDSSRC) +
+                          SRCMBR(VGGAMELST) +
+                          REPLACE(*YES)
+
+             CRTDSPF    FILE(&LIB/VGGAMED) +
+                          SRCFILE(&LIB/QDDSSRC) +
+                          SRCMBR(VGGAMED) +
+                          REPLACE(*YES)
+
+     /*---------------------------------------------------------------------*/
+     /* Step 3: Create RPG programs                                         */
+     /*---------------------------------------------------------------------*/
+             SNDPGMMSG  MSG('Step 3: Creating RPG programs...') +
+                          TOPGMQ(*EXT) MSGTYPE(*STATUS)
+
+             CRTBNDRPG  PGM(&LIB/VGGAMELST) +
+                          SRCFILE(&LIB/QRPGLESRC) +
+                          SRCMBR(VGGAMELST) +
+                          DFTACTGRP(*NO) +
+                          ACTGRP(VGCOLLECT) +
+                          BNDDIR(&LIB/VGCOLLECT) +
+                          DBGVIEW(*LIST) +
+                          REPLACE(*YES)
+
+             CRTBNDRPG  PGM(&LIB/VGGAMEMNT) +
+                          SRCFILE(&LIB/QRPGLESRC) +
+                          SRCMBR(VGGAMEMNT) +
+                          DFTACTGRP(*NO) +
+                          ACTGRP(VGCOLLECT) +
+                          BNDDIR(&LIB/VGCOLLECT) +
+                          DBGVIEW(*LIST) +
+                          REPLACE(*YES)
+
+     /*---------------------------------------------------------------------*/
+     /* Step 4: Create CL programs                                          */
+     /*---------------------------------------------------------------------*/
+             SNDPGMMSG  MSG('Step 4: Creating CL programs...') +
+                          TOPGMQ(*EXT) MSGTYPE(*STATUS)
+
+             CRTBNDCL   PGM(&LIB/VGMENU) +
+                          SRCFILE(&LIB/QCLSRC) +
+                          SRCMBR(VGMENU) +
+                          DFTACTGRP(*NO) +
+                          ACTGRP(VGCOLLECT) +
+                          REPLACE(*YES)
+
+             SNDPGMMSG  MSG('Build completed successfully!') +
+                          TOPGMQ(*EXT) MSGTYPE(*COMP)
+
+             GOTO       CMDLBL(ENDPGM)
+
+     /*---------------------------------------------------------------------*/
+     /* Error handling                                                      */
+     /*---------------------------------------------------------------------*/
+ ERROR:      RCVMSG     MSGTYPE(*EXCP) MSGDTA(&MSGDTA) MSGID(&MSGID)
+
+             SNDPGMMSG  MSG('Build failed:' *BCAT &MSGID *BCAT &MSGDTA) +
+                          TOPGMQ(*EXT) MSGTYPE(*ESCAPE)
+
+ ENDPGM:     ENDPGM

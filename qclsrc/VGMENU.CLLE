@@ -1,0 +1,69 @@
+     /*=====================================================================*/
+     /* Video Game Collection - Main Menu Program                           */
+     /* This CL program displays the main menu and calls appropriate pgms   */
+     /*=====================================================================*/
+             PGM
+
+             DCL        VAR(&OPTION) TYPE(*DEC) LEN(2 0)
+             DCL        VAR(&MSG) TYPE(*CHAR) LEN(78)
+
+     /*---------------------------------------------------------------------*/
+     /* Main loop                                                           */
+     /*---------------------------------------------------------------------*/
+ MENU:       DSPF       FILE(VGMENU) RCDFMT(MNUSCR)
+             MONMSG     MSGID(CPF0000) EXEC(GOTO CMDLBL(MENU))
+
+     /*---------------------------------------------------------------------*/
+     /* Check for F3=Exit                                                   */
+     /*---------------------------------------------------------------------*/
+             IF         COND(&IN03) THEN(GOTO CMDLBL(ENDPGM))
+
+     /*---------------------------------------------------------------------*/
+     /* Process menu selection                                              */
+     /*---------------------------------------------------------------------*/
+             SELECT
+
+             /* Option 1: Manage Games */
+             WHEN       COND(&MNUOPT *EQ 1) THEN(DO)
+                        CALL       PGM(VGGAMELST)
+                        MONMSG     MSGID(CPF0000) EXEC(DO)
+                        CHGVAR     VAR(&MSG) VALUE('Error calling game +
+                                     list program')
+                        ENDDO
+             ENDDO
+
+             /* Option 2: View Statistics */
+             WHEN       COND(&MNUOPT *EQ 2) THEN(DO)
+                        CHGVAR     VAR(&MSG) VALUE('Statistics not yet +
+                                     implemented')
+             ENDDO
+
+             /* Option 3: Platform Management */
+             WHEN       COND(&MNUOPT *EQ 3) THEN(DO)
+                        CHGVAR     VAR(&MSG) VALUE('Platform management +
+                                     not yet implemented')
+             ENDDO
+
+             /* Option 4: Genre Management */
+             WHEN       COND(&MNUOPT *EQ 4) THEN(DO)
+                        CHGVAR     VAR(&MSG) VALUE('Genre management not +
+                                     yet implemented')
+             ENDDO
+
+             /* Option 90: Exit */
+             WHEN       COND(&MNUOPT *EQ 90) THEN(GOTO CMDLBL(ENDPGM))
+
+             /* Invalid option */
+             OTHERWISE  CMD(DO)
+                        CHGVAR     VAR(&MSG) VALUE('Invalid option - +
+                                     please try again')
+             ENDDO
+
+             ENDSELECT
+
+             GOTO       CMDLBL(MENU)
+
+     /*---------------------------------------------------------------------*/
+     /* End program                                                         */
+     /*---------------------------------------------------------------------*/
+ ENDPGM:     ENDPGM

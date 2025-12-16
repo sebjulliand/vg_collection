@@ -1,0 +1,75 @@
+     /*=====================================================================*/
+     /* Build Service Program for Video Game Collection                     */
+     /* This CL compiles and binds the service program modules              */
+     /*=====================================================================*/
+             PGM        PARM(&LIB)
+
+             DCL        VAR(&LIB) TYPE(*CHAR) LEN(10)
+             DCL        VAR(&MSGID) TYPE(*CHAR) LEN(7)
+             DCL        VAR(&MSGDTA) TYPE(*CHAR) LEN(100)
+
+             MONMSG     MSGID(CPF0000) EXEC(GOTO CMDLBL(ERROR))
+
+     /*---------------------------------------------------------------------*/
+     /* Create modules from RPGLE source                                   */
+     /*---------------------------------------------------------------------*/
+             SNDPGMMSG  MSG('Compiling VGDBSRV module...') +
+                          TOPGMQ(*EXT) MSGTYPE(*STATUS)
+
+             CRTRPGMOD  MODULE(&LIB/VGDBSRV) +
+                          SRCFILE(&LIB/QRPGLESRC) +
+                          SRCMBR(VGDBSRV) +
+                          DBGVIEW(*LIST) +
+                          REPLACE(*YES)
+
+             SNDPGMMSG  MSG('Compiling VGVALSRV module...') +
+                          TOPGMQ(*EXT) MSGTYPE(*STATUS)
+
+             CRTRPGMOD  MODULE(&LIB/VGVALSRV) +
+                          SRCFILE(&LIB/QRPGLESRC) +
+                          SRCMBR(VGVALSRV) +
+                          DBGVIEW(*LIST) +
+                          REPLACE(*YES)
+
+     /*---------------------------------------------------------------------*/
+     /* Create service program                                              */
+     /*---------------------------------------------------------------------*/
+             SNDPGMMSG  MSG('Creating VGSRVPGM service program...') +
+                          TOPGMQ(*EXT) MSGTYPE(*STATUS)
+
+             CRTSRVPGM  SRVPGM(&LIB/VGSRVPGM) +
+                          MODULE(&LIB/VGDBSRV &LIB/VGVALSRV) +
+                          EXPORT(*ALL) +
+                          ACTGRP(*CALLER) +
+                          REPLACE(*YES) +
+                          TEXT('Video Game Collection Service Program')
+
+     /*---------------------------------------------------------------------*/
+     /* Create binding directory                                            */
+     /*---------------------------------------------------------------------*/
+             SNDPGMMSG  MSG('Creating binding directory...') +
+                          TOPGMQ(*EXT) MSGTYPE(*STATUS)
+
+             DLTBNDDIR  BNDDIR(&LIB/VGCOLLECT)
+             MONMSG     MSGID(CPF2105)
+
+             CRTBNDDIR  BNDDIR(&LIB/VGCOLLECT) +
+                          TEXT('Video Game Collection Binding Directory')
+
+             ADDBNDDIRE BNDDIR(&LIB/VGCOLLECT) +
+                          OBJ((&LIB/VGSRVPGM *SRVPGM))
+
+             SNDPGMMSG  MSG('Service program build completed successfully') +
+                          TOPGMQ(*EXT) MSGTYPE(*COMP)
+
+             GOTO       CMDLBL(ENDPGM)
+
+     /*---------------------------------------------------------------------*/
+     /* Error handling                                                      */
+     /*---------------------------------------------------------------------*/
+ ERROR:      RCVMSG     MSGTYPE(*EXCP) MSGDTA(&MSGDTA) MSGID(&MSGID)
+
+             SNDPGMMSG  MSG('Build failed:' *BCAT &MSGID *BCAT &MSGDTA) +
+                          TOPGMQ(*EXT) MSGTYPE(*ESCAPE)
+
+ ENDPGM:     ENDPGM

@@ -1,0 +1,56 @@
+-- ============================================================================
+-- GAMES Table - Main game collection
+-- IBM i Db2 for i
+-- ============================================================================
+
+CREATE OR REPLACE TABLE GAMES (
+    GAME_ID       INTEGER NOT NULL GENERATED ALWAYS AS IDENTITY 
+                  (START WITH 1 INCREMENT BY 1),
+    TITLE         VARCHAR(100) NOT NULL,
+    PLATFORM_ID   INTEGER NOT NULL,
+    GENRE_ID      INTEGER NOT NULL,
+    PUBLISHER     VARCHAR(50),
+    RELEASE_DATE  DATE,
+    PURCHASE_DATE DATE,
+    PURCHASE_PRICE DECIMAL(7,2),
+    CONDITION     CHAR(1) DEFAULT 'G',  -- M=Mint, E=Excellent, G=Good, F=Fair, P=Poor
+    COMPLETE      CHAR(1) DEFAULT 'Y',  -- Y=Yes, N=No
+    RATING        DECIMAL(3,1),         -- 0.0 to 10.0
+    NOTES         VARCHAR(500),
+    CREATED_DATE  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UPDATED_DATE  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    CONSTRAINT PK_GAMES PRIMARY KEY (GAME_ID),
+    CONSTRAINT FK_GAMES_PLATFORM FOREIGN KEY (PLATFORM_ID) 
+        REFERENCES PLATFORMS(PLATFORM_ID),
+    CONSTRAINT FK_GAMES_GENRE FOREIGN KEY (GENRE_ID) 
+        REFERENCES GENRES(GENRE_ID),
+    CONSTRAINT CHK_CONDITION CHECK (CONDITION IN ('M','E','G','F','P')),
+    CONSTRAINT CHK_COMPLETE CHECK (COMPLETE IN ('Y','N')),
+    CONSTRAINT CHK_RATING CHECK (RATING >= 0 AND RATING <= 10)
+);
+
+-- Add labels
+LABEL ON TABLE GAMES IS 'Video Game Collection';
+LABEL ON COLUMN GAMES (
+    GAME_ID IS 'Game ID',
+    TITLE IS 'Game Title',
+    PLATFORM_ID IS 'Platform ID',
+    GENRE_ID IS 'Genre ID',
+    PUBLISHER IS 'Publisher',
+    RELEASE_DATE IS 'Release Date',
+    PURCHASE_DATE IS 'Purchase Date',
+    PURCHASE_PRICE IS 'Purchase Price',
+    CONDITION IS 'Condition',
+    COMPLETE IS 'Complete in Box',
+    RATING IS 'Rating (0-10)',
+    NOTES IS 'Notes'
+);
+
+-- Create indexes for performance
+CREATE INDEX IDX_GAMES_TITLE ON GAMES(TITLE);
+CREATE INDEX IDX_GAMES_PLATFORM ON GAMES(PLATFORM_ID);
+CREATE INDEX IDX_GAMES_GENRE ON GAMES(GENRE_ID);
+CREATE INDEX IDX_GAMES_RELEASE ON GAMES(RELEASE_DATE);
+
+COMMIT;

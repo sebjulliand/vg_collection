@@ -1,0 +1,156 @@
+**FREE
+//==============================================================================
+// Video Game Collection - Database Service Header
+// Copybook for data structures and prototypes
+//==============================================================================
+
+//==============================================================================
+// Data Structures
+//==============================================================================
+
+// Game record structure
+DCL-DS Game_t QUALIFIED TEMPLATE;
+  GameId        INT(10);
+  Title         VARCHAR(100);
+  PlatformId    INT(10);
+  GenreId       INT(10);
+  Publisher     VARCHAR(50);
+  ReleaseDate   DATE;
+  PurchaseDate  DATE;
+  PurchasePrice PACKED(7:2);
+  Condition     CHAR(1);
+  Complete      CHAR(1);
+  Rating        PACKED(3:1);
+  Notes         VARCHAR(500);
+END-DS;
+
+// Platform record structure
+DCL-DS Platform_t QUALIFIED TEMPLATE;
+  PlatformId    INT(10);
+  PlatformCode  CHAR(10);
+  PlatformName  VARCHAR(50);
+  Manufacturer  VARCHAR(50);
+  ReleaseYear   INT(5);
+END-DS;
+
+// Genre record structure
+DCL-DS Genre_t QUALIFIED TEMPLATE;
+  GenreId       INT(10);
+  GenreCode     CHAR(10);
+  GenreName     VARCHAR(50);
+  Description   VARCHAR(200);
+END-DS;
+
+// Result structure for operations
+DCL-DS Result_t QUALIFIED TEMPLATE;
+  Success       IND;
+  Message       VARCHAR(256);
+  SqlCode       INT(10);
+  SqlState      CHAR(5);
+END-DS;
+
+// Game detail view structure (with joined data)
+DCL-DS GameDetail_t QUALIFIED TEMPLATE;
+  GameId        INT(10);
+  Title         VARCHAR(100);
+  PlatformName  VARCHAR(50);
+  PlatformCode  CHAR(10);
+  GenreName     VARCHAR(50);
+  Publisher     VARCHAR(50);
+  ReleaseDate   DATE;
+  PurchaseDate  DATE;
+  PurchasePrice PACKED(7:2);
+  ConditionDesc VARCHAR(20);
+  Condition     CHAR(1);
+  CompleteDesc  VARCHAR(3);
+  Complete      CHAR(1);
+  Rating        PACKED(3:1);
+  Notes         VARCHAR(500);
+END-DS;
+
+//==============================================================================
+// Prototypes - Game Operations
+//==============================================================================
+
+// Create a new game record
+DCL-PR Game_Create LIKEDS(Result_t);
+  pGame LIKEDS(Game_t);
+  pNewId INT(10);
+END-PR;
+
+// Read a game record by ID
+DCL-PR Game_Read LIKEDS(Result_t);
+  pGameId INT(10) CONST;
+  pGame LIKEDS(Game_t);
+END-PR;
+
+// Update an existing game record
+DCL-PR Game_Update LIKEDS(Result_t);
+  pGame LIKEDS(Game_t) CONST;
+END-PR;
+
+// Delete a game record
+DCL-PR Game_Delete LIKEDS(Result_t);
+  pGameId INT(10) CONST;
+END-PR;
+
+// List games with optional filters
+DCL-PR Game_List LIKEDS(Result_t);
+  pSearchTitle VARCHAR(100) CONST OPTIONS(*NOPASS);
+  pPlatformId INT(10) CONST OPTIONS(*NOPASS);
+END-PR;
+
+// Fetch next game from list cursor
+DCL-PR Game_FetchNext LIKEDS(Result_t);
+  pGame LIKEDS(Game_t);
+END-PR;
+
+// Close game list cursor
+DCL-PR Game_CloseList;
+END-PR;
+
+//==============================================================================
+// Prototypes - Platform Operations
+//==============================================================================
+
+// Get all platforms (opens cursor)
+DCL-PR Platform_GetAll LIKEDS(Result_t);
+END-PR;
+
+// Fetch next platform from cursor
+DCL-PR Platform_FetchNext LIKEDS(Result_t);
+  pPlatform LIKEDS(Platform_t);
+END-PR;
+
+// Close platform cursor
+DCL-PR Platform_CloseList;
+END-PR;
+
+// Get platform by ID
+DCL-PR Platform_GetById LIKEDS(Result_t);
+  pPlatformId INT(10) CONST;
+  pPlatform LIKEDS(Platform_t);
+END-PR;
+
+//==============================================================================
+// Prototypes - Genre Operations
+//==============================================================================
+
+// Get all genres (opens cursor)
+DCL-PR Genre_GetAll LIKEDS(Result_t);
+END-PR;
+
+// Fetch next genre from cursor
+DCL-PR Genre_FetchNext LIKEDS(Result_t);
+  pGenre LIKEDS(Genre_t);
+END-PR;
+
+// Close genre cursor
+DCL-PR Genre_CloseList;
+END-PR;
+
+// Get genre by ID
+DCL-PR Genre_GetById LIKEDS(Result_t);
+  pGenreId INT(10) CONST;
+  pGenre LIKEDS(Genre_t);
+END-PR;

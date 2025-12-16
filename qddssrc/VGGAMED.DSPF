@@ -1,0 +1,141 @@
+     A*=====================================================================
+     A* Video Game Collection - Game Maintenance Display File
+     A* This display file provides the UI for adding/editing games
+     A*=====================================================================
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      INDARA
+     A                                      CA03(03 'Exit')
+     A                                      CA12(12 'Cancel')
+     A                                      PRINT
+     A*=====================================================================
+     A* Record Format: HEADER - Screen header
+     A*=====================================================================
+     A          R HEADER
+     A                                      OVERLAY
+     A                                  1  2'Video Game Collection'
+     A                                      DSPATR(HI)
+     A                                  1 70TIME
+     A                                  2  2'Game Maintenance'
+     A                                      DSPATR(UL)
+     A            MODE          10A  O  2 30
+     A                                  3  2'F3=Exit  F12=Cancel'
+     A                                      COLOR(BLU)
+     A*=====================================================================
+     A* Record Format: GAMEINP - Game input fields
+     A*=====================================================================
+     A          R GAMEINP                   OVERLAY
+     A                                      BLINK
+     A*---------------------------------------------------------------------
+     A* Game ID (display only for updates)
+     A*---------------------------------------------------------------------
+     A  30                                  5  2'Game ID . . . . . :'
+     A            GAMEID        10S 0O  5 25EDTCDE(Z)
+     A  30                                    DSPATR(HI)
+     A*---------------------------------------------------------------------
+     A* Title (required)
+     A*---------------------------------------------------------------------
+     A                                  7  2'Title  . . . . . . :'
+     A            TITLE        100A  B  7 25
+     A  40                                    DSPATR(PC)
+     A  41                                    COLOR(RED)
+     A            TITLEMSG      50A  O  8 25COLOR(RED)
+     A*---------------------------------------------------------------------
+     A* Platform selection
+     A*---------------------------------------------------------------------
+     A                                 10  2'Platform . . . . . :'
+     A            PLATID        10S 0B 10 25EDTCDE(Z)
+     A  42                                    DSPATR(PC)
+     A  43                                    COLOR(RED)
+     A            PLATNAME      50A  O 10 37
+     A            PLATMSG       50A  O 11 25COLOR(RED)
+     A                                 12  2'F4=Platform List'
+     A                                      COLOR(BLU)
+     A*---------------------------------------------------------------------
+     A* Genre selection
+     A*---------------------------------------------------------------------
+     A                                 14  2'Genre  . . . . . . :'
+     A            GENREID       10S 0B 14 25EDTCDE(Z)
+     A  44                                    DSPATR(PC)
+     A  45                                    COLOR(RED)
+     A            GENRENAME     50A  O 14 37
+     A            GENREMSG      50A  O 15 25COLOR(RED)
+     A                                 16  2'F4=Genre List'
+     A                                      COLOR(BLU)
+     A*---------------------------------------------------------------------
+     A* Publisher
+     A*---------------------------------------------------------------------
+     A                                 18  2'Publisher  . . . . :'
+     A            PUBLSHR       50A  B 18 25
+     A*---------------------------------------------------------------------
+     A* Release Date
+     A*---------------------------------------------------------------------
+     A                                 20  2'Release Date . . . :'
+     A            RELDATE         L  B 20 25EDTWRD('  /  /    ')
+     A*---------------------------------------------------------------------
+     A* Purchase Date
+     A*---------------------------------------------------------------------
+     A                                 20 42'Purchase Date  . . :'
+     A            PURDATE         L  B 20 65EDTWRD('  /  /    ')
+     A*=====================================================================
+     A* Record Format: GAMEINP2 - Additional game fields (page 2)
+     A*=====================================================================
+     A          R GAMEINP2                  OVERLAY
+     A                                      BLINK
+     A*---------------------------------------------------------------------
+     A* Purchase Price
+     A*---------------------------------------------------------------------
+     A                                  7  2'Purchase Price . . :'
+     A            PURPRICE       7P 2B  7 25EDTCDE(J)
+     A*---------------------------------------------------------------------
+     A* Condition
+     A*---------------------------------------------------------------------
+     A                                  9  2'Condition  . . . . :'
+     A            CONDITN        1A  B  9 25VALUES('M' 'E' 'G' 'F' 'P')
+     A  46                                    DSPATR(PC)
+     A  47                                    COLOR(RED)
+     A                                  9 30'(M=Mint E=Excellent G=Good'
+     A                                 10 30' F=Fair P=Poor)'
+     A                                      COLOR(BLU)
+     A            CONDMSG       50A  O 11 25COLOR(RED)
+     A*---------------------------------------------------------------------
+     A* Complete in Box
+     A*---------------------------------------------------------------------
+     A                                 13  2'Complete in Box  . :'
+     A            COMPLETE       1A  B 13 25VALUES('Y' 'N')
+     A  48                                    DSPATR(PC)
+     A  49                                    COLOR(RED)
+     A                                 13 30'(Y=Yes N=No)'
+     A                                      COLOR(BLU)
+     A            COMPMSG       50A  O 14 25COLOR(RED)
+     A*---------------------------------------------------------------------
+     A* Rating
+     A*---------------------------------------------------------------------
+     A                                 16  2'Rating (0-10)  . . :'
+     A            RATING         3P 1B 16 25EDTCDE(J)
+     A  50                                    DSPATR(PC)
+     A  51                                    COLOR(RED)
+     A            RATEMSG       50A  O 17 25COLOR(RED)
+     A*---------------------------------------------------------------------
+     A* Notes
+     A*---------------------------------------------------------------------
+     A                                 19  2'Notes:'
+     A            NOTES        500A  B 20  2
+     A*=====================================================================
+     A* Record Format: FOOTER - Screen footer
+     A*=====================================================================
+     A          R FOOTER                    OVERLAY
+     A                                 23  2'Enter=Confirm  F3=Exit  F12=Can-
+     A                                      cel'
+     A                                      COLOR(BLU)
+     A            ERRMSG        78A  O 24  2COLOR(RED)
+     A*=====================================================================
+     A* Record Format: CONFIRM - Confirmation message
+     A*=====================================================================
+     A          R CONFIRM
+     A                                      OVERLAY
+     A                                      WINDOW(5 20 10 40)
+     A                                  2  2'Confirm Action'
+     A                                      DSPATR(HI)
+     A            CONFMSG       78A  O  4  2
+     A                                  6  2'Enter=Yes  F12=No'
+     A                                      COLOR(BLU)
