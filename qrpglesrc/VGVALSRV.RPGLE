@@ -98,7 +98,7 @@ DCL-PROC ValidatePlatformExists EXPORT;
     SELECT COUNT(*)
     INTO :count
     FROM PLATFORMS
-    WHERE PLATFORM_ID = :pPlatformId;
+    WHERE ID = :pPlatformId;
 
   IF SQLCODE <> 0;
     result.IsValid = *OFF;
@@ -137,7 +137,7 @@ DCL-PROC ValidateGenreExists EXPORT;
     SELECT COUNT(*)
     INTO :count
     FROM GENRES
-    WHERE GENRE_ID = :pGenreId;
+    WHERE ID = :pGenreId;
 
   IF SQLCODE <> 0;
     result.IsValid = *OFF;

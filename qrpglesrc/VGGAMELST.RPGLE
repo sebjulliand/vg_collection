@@ -146,7 +146,7 @@ DCL-PROC LoadSubfile;
     EXEC SQL
       SELECT GENRE_NAME INTO :LSTGENRE
       FROM GENRES
-      WHERE GENRE_ID = :game.GenreId;
+      WHERE ID = :game.GenreId;
     
     IF SQLCODE <> 0;
       LSTGENRE = '???';

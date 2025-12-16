@@ -25,7 +25,7 @@ DCL-PROC Game_Create EXPORT;
   DCL-DS result LIKEDS(Result_t);
   
   EXEC SQL
-    SELECT GAME_ID
+    SELECT ID
     INTO :pNewId
     FROM FINAL TABLE (
       INSERT INTO GAMES (
@@ -64,7 +64,7 @@ DCL-PROC Game_Read EXPORT;
   DCL-DS result LIKEDS(Result_t);
 
   EXEC SQL
-    SELECT GAME_ID, TITLE, PLATFORM_ID, GENRE_ID, PUBLISHER,
+    SELECT ID, TITLE, PLATFORM_ID, GENRE_ID, PUBLISHER,
            RELEASE_DATE, PURCHASE_DATE, PURCHASE_PRICE,
            CONDITION, COMPLETE, RATING, NOTES
     INTO :pGame.GameId, :pGame.Title, :pGame.PlatformId, :pGame.GenreId,
@@ -72,7 +72,7 @@ DCL-PROC Game_Read EXPORT;
          :pGame.PurchasePrice, :pGame.Condition, :pGame.Complete,
          :pGame.Rating, :pGame.Notes
     FROM GAMES
-    WHERE GAME_ID = :pGameId;
+    WHERE ID = :pGameId;
 
   IF SQLCODE = 0;
     result.Success = *ON;
@@ -114,7 +114,7 @@ DCL-PROC Game_Update EXPORT;
       RATING = :pGame.Rating,
       NOTES = :pGame.Notes,
       UPDATED_DATE = CURRENT_TIMESTAMP
-    WHERE GAME_ID = :pGame.GameId;
+    WHERE ID = :pGame.GameId;
 
   IF SQLCODE = 0;
     result.Success = *ON;
@@ -144,7 +144,7 @@ DCL-PROC Game_Delete EXPORT;
 
   EXEC SQL
     DELETE FROM GAMES
-    WHERE GAME_ID = :pGameId;
+    WHERE ID = :pGameId;
 
   IF SQLCODE = 0;
     result.Success = *ON;
@@ -180,27 +180,27 @@ DCL-PROC Game_List EXPORT;
     
     IF %PARMS() >= 2 AND pPlatformId > 0;
       EXEC SQL DECLARE C1 CURSOR FOR
-        SELECT GAME_ID, TITLE, PLATFORM_ID, GENRE_ID
+        SELECT ID, TITLE, PLATFORM_ID, GENRE_ID
         FROM GAMES
         WHERE TITLE LIKE :searchPattern
           AND PLATFORM_ID = :pPlatformId
         ORDER BY TITLE;
     ELSE;
       EXEC SQL DECLARE C1 CURSOR FOR
-        SELECT GAME_ID, TITLE, PLATFORM_ID, GENRE_ID
+        SELECT ID, TITLE, PLATFORM_ID, GENRE_ID
         FROM GAMES
         WHERE TITLE LIKE :searchPattern
         ORDER BY TITLE;
     ENDIF;
   ELSEIF %PARMS() >= 2 AND pPlatformId > 0;
     EXEC SQL DECLARE C1 CURSOR FOR
-      SELECT GAME_ID, TITLE, PLATFORM_ID, GENRE_ID
+      SELECT ID, TITLE, PLATFORM_ID, GENRE_ID
       FROM GAMES
       WHERE PLATFORM_ID = :pPlatformId
       ORDER BY TITLE;
   ELSE;
     EXEC SQL DECLARE C1 CURSOR FOR
-      SELECT GAME_ID, TITLE, PLATFORM_ID, GENRE_ID
+      SELECT ID, TITLE, PLATFORM_ID, GENRE_ID
       FROM GAMES
       ORDER BY TITLE;
   ENDIF;
@@ -271,7 +271,7 @@ DCL-PROC Platform_GetAll EXPORT;
   DCL-DS result LIKEDS(Result_t);
 
   EXEC SQL DECLARE C_PLATFORMS CURSOR FOR
-    SELECT PLATFORM_ID, PLATFORM_CODE, PLATFORM_NAME, 
+    SELECT ID, PLATFORM_CODE, PLATFORM_NAME,
            MANUFACTURER, RELEASE_YEAR
     FROM PLATFORMS
     ORDER BY PLATFORM_NAME;
@@ -342,13 +342,13 @@ DCL-PROC Platform_GetById EXPORT;
   DCL-DS result LIKEDS(Result_t);
 
   EXEC SQL
-    SELECT PLATFORM_ID, PLATFORM_CODE, PLATFORM_NAME,
+    SELECT ID, PLATFORM_CODE, PLATFORM_NAME,
            MANUFACTURER, RELEASE_YEAR
     INTO :pPlatform.PlatformId, :pPlatform.PlatformCode,
          :pPlatform.PlatformName, :pPlatform.Manufacturer,
          :pPlatform.ReleaseYear
     FROM PLATFORMS
-    WHERE PLATFORM_ID = :pPlatformId;
+    WHERE ID = :pPlatformId;
 
   IF SQLCODE = 0;
     result.Success = *ON;
@@ -380,7 +380,7 @@ DCL-PROC Genre_GetAll EXPORT;
   DCL-DS result LIKEDS(Result_t);
 
   EXEC SQL DECLARE C_GENRES CURSOR FOR
-    SELECT GENRE_ID, GENRE_CODE, GENRE_NAME, DESCRIPTION
+    SELECT ID, GENRE_CODE, GENRE_NAME, DESCRIPTION
     FROM GENRES
     ORDER BY GENRE_NAME;
 
@@ -449,11 +449,11 @@ DCL-PROC Genre_GetById EXPORT;
   DCL-DS result LIKEDS(Result_t);
 
   EXEC SQL
-    SELECT GENRE_ID, GENRE_CODE, GENRE_NAME, DESCRIPTION
+    SELECT ID, GENRE_CODE, GENRE_NAME, DESCRIPTION
     INTO :pGenre.GenreId, :pGenre.GenreCode,
          :pGenre.GenreName, :pGenre.Description
     FROM GENRES
-    WHERE GENRE_ID = :pGenreId;
+    WHERE ID = :pGenreId;
 
   IF SQLCODE = 0;
     result.Success = *ON;
